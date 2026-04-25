@@ -27,10 +27,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes, {
-    // ⚠️ relativeLinkResolution removed in Angular v15+
-    relativeLinkResolution: 'legacy'
-  })],
+  imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]
 })
 export class AppRoutingModule {}

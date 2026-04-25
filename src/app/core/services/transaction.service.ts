@@ -1,9 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { combineLatest, Observable, Subject, throwError } from 'rxjs';
-
-// ⚠️ DEPRECATED: All of these should be imported from 'rxjs' directly in v7.2+
-import { catchError, map, retry, shareReplay, switchMap, takeUntil } from 'rxjs/operators';
+import { combineLatest, Observable, Subject, throwError, catchError, map, retry, shareReplay, switchMap, takeUntil } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
 
@@ -74,10 +71,6 @@ export class TransactionService {
       );
   }
 
-  /**
-   * Aggregates transactions across multiple accounts.
-   * ⚠️ Uses combineLatest with old rxjs/operators import pattern.
-   */
   getMultiAccountSummary(accountIds: string[]): Observable<AccountSummary[]> {
     const summaryRequests = accountIds.map(id => this.getAccountSummary(id));
     return combineLatest(summaryRequests).pipe(

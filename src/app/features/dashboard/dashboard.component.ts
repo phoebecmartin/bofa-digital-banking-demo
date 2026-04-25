@@ -1,8 +1,5 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { Subject } from 'rxjs';
-
-// ⚠️ DEPRECATED import path — rxjs/operators
-import { takeUntil, finalize } from 'rxjs/operators';
+import { Subject, takeUntil, finalize } from 'rxjs';
 
 import { TransactionService, AccountSummary, Transaction } from '../../core/services/transaction.service';
 import { AuthService, User } from '../../core/services/auth.service';

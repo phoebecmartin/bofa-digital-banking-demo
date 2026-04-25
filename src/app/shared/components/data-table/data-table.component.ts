@@ -3,10 +3,9 @@ import {
   ViewChild, AfterViewInit
 } from '@angular/core';
 
-// ⚠️ DEPRECATED: MatLegacyTableDataSource removed in v17
-import { MatLegacyTableDataSource as MatTableDataSource } from '@angular/material/legacy-table';
-import { MatLegacyPaginator as MatPaginator }             from '@angular/material/legacy-paginator';
-import { MatLegacySort as MatSort }                       from '@angular/material/legacy-sort';
+import { MatTableDataSource } from '@angular/material/table';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
 
 export interface TableColumn {
   key: string;
@@ -21,7 +20,7 @@ export interface TableColumn {
   templateUrl: './data-table.component.html',
   styleUrls: ['./data-table.component.scss']
 })
-export class DataTableComponent<T extends Record<string, unknown>> implements OnInit, OnChanges, AfterViewInit {
+export class DataTableComponent<T extends Record<string, any>> implements OnInit, OnChanges, AfterViewInit {
   @Input() columns: TableColumn[] = [];
   @Input() data: T[] = [];
   @Input() isLoading = false;

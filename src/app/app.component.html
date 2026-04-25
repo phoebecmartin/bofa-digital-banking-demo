@@ -14,8 +14,8 @@
   <mat-sidenav mode="side" opened class="sidenav">
     <mat-nav-list>
       <a mat-list-item *ngFor="let link of navLinks" [routerLink]="link.path" routerLinkActive="active-link">
-        <mat-icon matListIcon>{{ link.icon }}</mat-icon>
-        <span matLine>{{ link.label }}</span>
+        <mat-icon matListItemIcon>{{ link.icon }}</mat-icon>
+        <span matListItemTitle>{{ link.label }}</span>
       </a>
     </mat-nav-list>
   </mat-sidenav>

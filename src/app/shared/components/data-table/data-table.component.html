@@ -11,17 +11,17 @@
 
   <mat-table [dataSource]="dataSource" matSort class="bofa-table">
     <ng-container *ngFor="let col of columns" [matColumnDef]="col.key">
-      <mat-header-cell *matHeaderCellDef [mat-sort-header]="col.sortable ? col.key : ''"
+      <mat-header-cell *matHeaderCellDef mat-sort-header [disabled]="!col.sortable"
                        [style.width]="col.width || 'auto'">
         {{ col.header }}
       </mat-header-cell>
       <mat-cell *matCellDef="let row" [class]="'col-' + col.key">
         <span *ngIf="col.format !== 'badge'">{{ formatValue(row[col.key], col.format) }}</span>
-        <mat-chip-list *ngIf="col.format === 'badge'">
+        <mat-chip-set *ngIf="col.format === 'badge'">
           <mat-chip [ngClass]="'status-' + row[col.key]" disableRipple>
             {{ row[col.key] }}
           </mat-chip>
-        </mat-chip-list>
+        </mat-chip-set>
       </mat-cell>
     </ng-container>
 
