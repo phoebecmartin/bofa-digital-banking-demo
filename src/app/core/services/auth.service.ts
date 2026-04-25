@@ -1,13 +1,6 @@
-import {
-  ComponentFactoryResolver,  // ⚠️ DEPRECATED: removed in Angular v15+
-  Injectable,
-  ViewContainerRef
-} from '@angular/core';
+import { Injectable, Type, ViewContainerRef } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { BehaviorSubject, Observable, of, throwError } from 'rxjs';
-
-// ⚠️ DEPRECATED import path: rxjs/operators — consolidate to single 'rxjs' import in v7.2+
-import { catchError, map, switchMap, tap } from 'rxjs/operators';
+import { BehaviorSubject, Observable, of, throwError, catchError, map, switchMap, tap } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
 
@@ -36,18 +29,10 @@ export class AuthService {
   private readonly TOKEN_KEY = 'bofa_access_token';
   private readonly REFRESH_KEY = 'bofa_refresh_token';
 
-  constructor(
-    private http: HttpClient,
-    // ⚠️ DEPRECATED: ComponentFactoryResolver removed in v15+
-    // Replace with: container.createComponent(ComponentClass) directly
-    private componentFactoryResolver: ComponentFactoryResolver
-  ) {
+  constructor(private http: HttpClient) {
     this.restoreSession();
   }
 
-  /**
-   * SSO login — posts credentials to internal LDAP-backed auth endpoint.
-   */
   login(username: string, password: string): Observable<User> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     return this.http
@@ -69,9 +54,6 @@ export class AuthService {
       );
   }
 
-  /**
-   * Refresh session token using stored refresh token.
-   */
   refreshSession(): Observable<string> {
     const refreshToken = localStorage.getItem(this.REFRESH_KEY);
     if (!refreshToken) return throwError(() => new Error('No refresh token'));
@@ -90,18 +72,11 @@ export class AuthService {
 
   /**
    * Dynamically loads the MFA dialog component into a host container.
-   * ⚠️ DEPRECATED PATTERN: Uses ComponentFactoryResolver which is removed in v15+.
-   * Migrate to: container.createComponent(MfaDialogComponent)
+   * Uses ViewContainerRef.createComponent() (Angular 13+ Ivy API).
    */
   showMfaChallenge(container: ViewContainerRef, onSuccess: () => void): void {
-    // ⚠️ This pattern is removed in Angular 15+
-    // The factory resolver approach requires the component to be listed in
-    // entryComponents (also removed in v13+) or use Ivy's createComponent API
-    const factory = this.componentFactoryResolver.resolveComponentFactory(
-      // MfaDialogComponent — imported separately to avoid circular deps
-      {} as any
-    );
-    const ref = container.createComponent(factory);
+    const componentType: Type<any> = {} as any;
+    const ref = container.createComponent(componentType);
     (ref.instance as any).onVerified = onSuccess;
   }
 

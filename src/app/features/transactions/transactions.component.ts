@@ -1,9 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { Subject } from 'rxjs';
-
-// ⚠️ DEPRECATED import path — rxjs/operators
-import { debounceTime, distinctUntilChanged, takeUntil } from 'rxjs/operators';
+import { Subject, debounceTime, distinctUntilChanged, takeUntil } from 'rxjs';
 
 import { TransactionService, Transaction, TransactionFilters } from '../../core/services/transaction.service';
 import { AuthService } from '../../core/services/auth.service';
@@ -58,7 +55,6 @@ export class TransactionsComponent implements OnInit, OnDestroy {
         }
       });
 
-    // React to filter changes with debounce
     this.filterForm.valueChanges
       .pipe(
         debounceTime(400),
@@ -110,7 +106,6 @@ export class TransactionsComponent implements OnInit, OnDestroy {
 
   exportCsv(): void {
     this.analyticsService.trackEvent('transactions_export_csv', { count: this.transactions.length });
-    // Export logic would call a backend endpoint in production
     console.log('Exporting', this.transactions.length, 'transactions to CSV');
   }
 

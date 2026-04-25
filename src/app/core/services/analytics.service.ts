@@ -1,9 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
-import { Subject } from 'rxjs';
-
-// ⚠️ DEPRECATED import path — rxjs/operators should be imported from 'rxjs' in v7.2+
-import { filter, takeUntil } from 'rxjs/operators';
+import { Subject, filter, takeUntil } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
 
@@ -39,7 +36,7 @@ export class AnalyticsService {
     this.router.events
       .pipe(
         filter(event => event instanceof NavigationEnd),
-        takeUntil(this.destroy$)   // ⚠️ Consider migrating to takeUntilDestroyed(destroyRef) in v16+
+        takeUntil(this.destroy$)
       )
       .subscribe((event: any) => {
         this.trackPageView(event.urlAfterRedirects);

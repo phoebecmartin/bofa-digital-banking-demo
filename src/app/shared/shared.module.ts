@@ -3,22 +3,22 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { ReactiveFormsModule } from '@angular/forms';
 
-// Angular Material — ⚠️ Legacy modules removed in v17, migrate to MDC-based equivalents
-import { MatLegacyTableModule as MatTableModule }          from '@angular/material/legacy-table';
-import { MatLegacyPaginatorModule as MatPaginatorModule }  from '@angular/material/legacy-paginator';
-import { MatLegacySortModule as MatSortModule }            from '@angular/material/legacy-sort';
-import { MatLegacyInputModule as MatInputModule }          from '@angular/material/legacy-input';
-import { MatLegacyFormFieldModule as MatFormFieldModule }  from '@angular/material/legacy-form-field';
-import { MatLegacyButtonModule as MatButtonModule }        from '@angular/material/legacy-button';
-import { MatLegacySelectModule as MatSelectModule }        from '@angular/material/legacy-select';
-import { MatLegacyCardModule as MatCardModule }            from '@angular/material/legacy-card';
-import { MatLegacyProgressSpinnerModule as MatSpinnerModule } from '@angular/material/legacy-progress-spinner';
-import { MatLegacyChipsModule as MatChipsModule }          from '@angular/material/legacy-chips';
-import { MatLegacyTooltipModule as MatTooltipModule }      from '@angular/material/legacy-tooltip';
-import { MatLegacyBadgeModule as MatBadgeModule }          from '@angular/material/legacy-badge';
-import { MatIconModule }   from '@angular/material/icon';
+import { MatTableModule } from '@angular/material/table';
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatSortModule } from '@angular/material/sort';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatButtonModule } from '@angular/material/button';
+import { MatSelectModule } from '@angular/material/select';
+import { MatCardModule } from '@angular/material/card';
+import { MatProgressSpinnerModule as MatSpinnerModule } from '@angular/material/progress-spinner';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatBadgeModule } from '@angular/material/badge';
+import { MatIconModule } from '@angular/material/icon';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
 
 import { DataTableComponent } from './components/data-table/data-table.component';
 import { NotificationBannerComponent } from './components/notification-banner/notification-banner.component';
@@ -30,6 +30,7 @@ const MATERIAL_MODULES = [
   MatSelectModule, MatCardModule, MatSpinnerModule,
   MatChipsModule, MatTooltipModule, MatBadgeModule,
   MatIconModule, MatDividerModule, MatDatepickerModule,
+  MatNativeDateModule,
 ];
 
 @NgModule({

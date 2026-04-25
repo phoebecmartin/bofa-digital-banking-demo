@@ -1,18 +1,17 @@
-// ⚠️  DEPRECATED: ~ import prefix removed in Angular v15+
-// Migrate to: @use '@angular/material' as mat;
-@import '~@angular/material/theming';
+@use '@angular/material' as mat;
 
-// ⚠️  DEPRECATED: mat-core() replaced by mat.core() with new theming API
-@include mat-core();
+$bofa-primary: mat.m2-define-palette(mat.$m2-red-palette, 700, 500, 900);
+$bofa-accent:  mat.m2-define-palette(mat.$m2-blue-palette, 600, 400, 800);
+$bofa-warn:    mat.m2-define-palette(mat.$m2-orange-palette);
+$bofa-theme:   mat.m2-define-light-theme((
+  color: (
+    primary: $bofa-primary,
+    accent: $bofa-accent,
+    warn: $bofa-warn,
+  )
+));
 
-// ⚠️  DEPRECATED: mat-palette, mat-light-theme replaced by mat.define-palette / mat.define-light-theme
-$bofa-primary: mat-palette($mat-red, 700, 500, 900);
-$bofa-accent:  mat-palette($mat-blue, 600, 400, 800);
-$bofa-warn:    mat-palette($mat-orange);
-$bofa-theme:   mat-light-theme($bofa-primary, $bofa-accent, $bofa-warn);
-
-// ⚠️  DEPRECATED: angular-material-theme() replaced by mat.all-component-themes()
-@include angular-material-theme($bofa-theme);
+@include mat.all-component-themes($bofa-theme);
 
 /* Global styles */
 * { box-sizing: border-box; }
