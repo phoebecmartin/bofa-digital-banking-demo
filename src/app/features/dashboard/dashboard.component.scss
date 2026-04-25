@@ -1,0 +1,13 @@
+.dashboard { padding: 8px 0; }
+.page-title { font-size: 24px; font-weight: 300; color: #333; margin-bottom: 24px; }
+.account-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.total-card { background: linear-gradient(135deg, #1a237e, #283593); color: white; }
+.total-label { font-size: 14px; opacity: 0.8; margin-bottom: 8px; }
+.total-value { font-size: 28px; font-weight: 600; }
+.transactions-card mat-card-header { display: flex; align-items: center; }
+.spacer { flex: 1 1 auto; }

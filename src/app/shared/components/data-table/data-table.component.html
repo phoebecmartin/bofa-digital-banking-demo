@@ -1,0 +1,40 @@
+<div class="table-wrapper">
+  <mat-form-field appearance="outline" class="filter-field">
+    <mat-label>Search</mat-label>
+    <input matInput (keyup)="applyFilter($event)" placeholder="Filter transactions..." #filterInput>
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+
+  <div class="loading-overlay" *ngIf="isLoading">
+    <mat-spinner diameter="48"></mat-spinner>
+  </div>
+
+  <mat-table [dataSource]="dataSource" matSort class="bofa-table">
+    <ng-container *ngFor="let col of columns" [matColumnDef]="col.key">
+      <mat-header-cell *matHeaderCellDef [mat-sort-header]="col.sortable ? col.key : ''"
+                       [style.width]="col.width || 'auto'">
+        {{ col.header }}
+      </mat-header-cell>
+      <mat-cell *matCellDef="let row" [class]="'col-' + col.key">
+        <span *ngIf="col.format !== 'badge'">{{ formatValue(row[col.key], col.format) }}</span>
+        <mat-chip-list *ngIf="col.format === 'badge'">
+          <mat-chip [ngClass]="'status-' + row[col.key]" disableRipple>
+            {{ row[col.key] }}
+          </mat-chip>
+        </mat-chip-list>
+      </mat-cell>
+    </ng-container>
+
+    <mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></mat-header-row>
+    <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+
+    <tr class="mat-row empty-row" *matNoDataRow>
+      <td class="mat-cell" [attr.colspan]="displayedColumns.length">
+        <mat-icon>info_outline</mat-icon> {{ emptyMessage }}
+      </td>
+    </tr>
+  </mat-table>
+
+  <mat-paginator [pageSizeOptions]="[10, 25, 50, 100]" [pageSize]="pageSize" showFirstLastButtons>
+  </mat-paginator>
+</div>

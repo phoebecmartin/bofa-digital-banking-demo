@@ -1,0 +1,42 @@
+// ⚠️  DEPRECATED: ~ import prefix removed in Angular v15+
+// Migrate to: @use '@angular/material' as mat;
+@import '~@angular/material/theming';
+
+// ⚠️  DEPRECATED: mat-core() replaced by mat.core() with new theming API
+@include mat-core();
+
+// ⚠️  DEPRECATED: mat-palette, mat-light-theme replaced by mat.define-palette / mat.define-light-theme
+$bofa-primary: mat-palette($mat-red, 700, 500, 900);
+$bofa-accent:  mat-palette($mat-blue, 600, 400, 800);
+$bofa-warn:    mat-palette($mat-orange);
+$bofa-theme:   mat-light-theme($bofa-primary, $bofa-accent, $bofa-warn);
+
+// ⚠️  DEPRECATED: angular-material-theme() replaced by mat.all-component-themes()
+@include angular-material-theme($bofa-theme);
+
+/* Global styles */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Source Sans Pro', sans-serif;
+  background-color: #f5f5f5;
+  color: #333;
+}
+
+.page-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.card {
+  background: white;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.bofa-red { color: #c0392b; }
+.error-text { color: #e53935; font-size: 12px; }

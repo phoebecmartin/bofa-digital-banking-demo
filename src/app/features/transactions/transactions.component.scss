@@ -1,0 +1,10 @@
+.transactions-page { padding: 8px 0; }
+.page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+.page-title { font-size: 24px; font-weight: 300; color: #333; margin: 0; }
+.filters-card { margin-bottom: 24px; }
+.filter-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  padding-top: 8px;
+}
